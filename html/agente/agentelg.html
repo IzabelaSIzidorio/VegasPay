@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vegas Pay — Login do Agente</title>
+
+    <link rel="shortcut icon" href="/imagens/logos/fiveIcon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="lg">
+        <!-- Aside esquerdo (gradiente + logo + slogan) -->
+        <section class="lg__aside" aria-hidden="true">
+            <div class="lg__brand">
+                <img class="lg__logo" src="/imagens/logos/logoVegasPayt1.png" alt="Vegas Pay">
+                <p class="lg__tagline">Gestão e acompanhamento</p>
+            </div>
+        </section>
+
+        <!-- Painel direito (card) -->
+        <section class="lg__panel">
+            <div class="lg__card" role="region" aria-labelledby="lg-title">
+                <header class="lg__header">
+                    <h1 id="lg-title">Login</h1>
+                    <p class="lg__subtitle">Acesse sua conta com email corporativo</p>
+                </header>
+
+                <form class="lg__form" action="#" method="post" novalidate>
+                    <!-- Email -->
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="Digite seu email" required>
+                    </div>
+
+                    <!-- Senha -->
+                    <div class="field">
+                        <div class="field__label-row">
+                            <label for="senha">Senha</label>
+                            <a class="field__link" href="../recuperar-senha.html">Esqueci a senha!</a>
+                        </div>
+
+                        <div class="field__control">
+                            <input id="senha" name="senha" type="password" placeholder="Digite sua senha" required>
+                            <button class="field__toggle" type="button" aria-label="Mostrar/ocultar senha"
+                                title="Mostrar/ocultar">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path
+                                        d="M12 5c5.5 0 9.5 4.5 10.5 6-.9 1.5-5 6-10.5 6S2.5 12.5 1.5 11C2.5 9.5 6.5 5 12 5zm0 2C8 7 4.9 9.8 3.6 11 4.9 12.2 8 15 12 15s8.1-2.8 9.4-4C20.1 9.8 16 7 12 7zm0 2.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CTA -->
+                    <button class="btn btn--primary" type="submit">Entrar</button>
+                </form>
+
+                <p class="lg__signup">Não possui uma conta? <a href="../cadastro.html">Cadastra-se</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const toggle = document.querySelector('.field__toggle');
+            const input = document.getElementById('senha');
+            if (toggle && input) {
+                toggle.addEventListener('click', () => {
+                    input.type = input.type === 'password' ? 'text' : 'password';
+                });
+            }
+        })();
+    </script>
+
+</body>
+
+</html>

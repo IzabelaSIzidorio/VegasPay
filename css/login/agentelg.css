@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Login Agente – Vegas Pay (corrigido e namespaced)
+   ========================================================================== */
+
+/* Fallbacks caso global.css não carregue */
+:root {
+    --blue-100: #4169E1;
+    /* links */
+    --blue-200: #2F74F5;
+    /* CTA */
+    --neutral-0: #FFFFFF;
+    --neutral-25: #FAFAFA;
+    --neutral-50: #F5F5F5;
+    --neutral-100: #EFEFEF;
+    --neutral-700: #424242;
+    --neutral-800: #1F1F1F;
+    --shadow-lg: 0 22px 40px rgba(0, 0, 0, .14), 0 6px 14px rgba(0, 0, 0, .08);
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--neutral-800);
+}
+
+/* ====== LAYOUT (NAMESPACED) ============================================= */
+.lg {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fundo azul cobrindo as duas colunas */
+.lg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(1200px 520px at 18% -8%, rgba(65, 105, 225, .90), rgba(65, 105, 225, .45) 42%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(180deg, #fff 0%, #f2f4f8 100%);
+    z-index: 0;
+}
+
+/* Coluna esquerda: conteúdo centralizado verticalmente */
+.lg .lg__aside {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: center;
+    justify-content: start;
+    padding-left: clamp(24px, 6vw, 80px);
+    padding-right: clamp(16px, 4vw, 40px);
+}
+
+.lg .lg__brand {
+    display: grid;
+    gap: 12px;
+}
+
+.lg .lg__logo {
+    width: clamp(82px, 9vw, 110px);
+    height: auto;
+    display: block;
+}
+
+.lg .lg__tagline {
+    color: #8C8C8C;
+    font-weight: 500;
+    letter-spacing: .2px;
+    font-size: clamp(.95rem, 1.2vw, 1.05rem);
+}
+
+/* Coluna direita (card) */
+.lg .lg__panel {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 4vw, 48px);
+}
+
+.lg .lg__card {
+    width: min(560px, 92%);
+    background: var(--neutral-0);
+    border-radius: 28px;
+    padding: clamp(24px, 4vw, 40px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ====== TIPOGRAFIA ======================================================= */
+.lg .lg__header h1 {
+    margin: 0 0 8px 0;
+    font-size: clamp(1.6rem, 2.1vw, 2rem);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--neutral-800);
+}
+
+.lg .lg__subtitle {
+    margin: 0 0 22px 0;
+    color: #8C8C8C;
+    font-size: clamp(.95rem, 1.2vw, 1rem);
+}
+
+/* ====== FORM ============================================================== */
+.lg .lg__form {
+    display: grid;
+    gap: 16px;
+}
+
+.lg .field {
+    display: grid;
+    gap: 8px;
+}
+
+.lg .field__label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lg .field label {
+    font-weight: 600;
+    color: var(--neutral-800);
+}
+
+.lg .field__link {
+    font-size: .9rem;
+    color: var(--blue-100);
+    text-decoration: none;
+}
+
+.lg .field__link:hover {
+    text-decoration: underline;
+}
+
+/* >>> Inputs UNIFICADOS (email e senha iguais) <<< */
+.lg .field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 44px 0 14px;
+    border: 1px solid var(--neutral-100);
+    border-radius: 10px;
+    background: var(--neutral-25);
+    color: var(--neutral-800);
+    font: inherit;
+    outline: none;
+    transition: box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.lg .field input::placeholder {
+    color: #b7b7b7;
+}
+
+.lg .field input:focus {
+    border-color: rgba(65, 105, 225, .35);
+    box-shadow: 0 0 0 4px rgba(65, 105, 225, .15);
+    background: #fff;
+}
+
+/* Toggle olho – não quebra o layout */
+.lg .field__control {
+    position: relative;
+}
+
+.lg .field__toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    cursor: pointer;
+}
+
+.lg .field__toggle svg {
+    fill: #9aa0a6;
+    transition: fill .2s, transform .1s;
+}
+
+.lg .field__toggle:hover svg {
+    fill: #6f7680;
+}
+
+.lg .field__toggle:active svg {
+    transform: scale(.96);
+}
+
+/* ====== BOTÃO (namespaced para não afetar a home) ======================== */
+.lg .btn {
+    width: 100%;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    transition: transform .1s, filter .2s, box-shadow .2s;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 8px 20px rgba(47, 116, 245, .22);
+}
+
+.lg .btn--primary {
+    background: var(--blue-200);
+}
+
+.lg .btn--primary:hover {
+    filter: brightness(1.03);
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+.lg .btn--primary:active {
+    transform: translateY(0);
+}
+
+.lg .btn--primary:focus-visible {
+    box-shadow: 0 0 0 3px rgba(65, 105, 225, .30);
+}
+
+/* Rodapé do card */
+.lg .lg__signup {
+    margin: 14px 0 0;
+    text-align: center;
+    color: #8C8C8C;
+    font-size: .95rem;
+}
+
+.lg .lg__signup a {
+    color: var(--blue-100);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.lg .lg__signup a:hover {
+    text-decoration: underline;
+}
+
+/* ====== RESPONSIVIDADE =================================================== */
+@media (max-width:980px) {
+    .lg {
+        grid-template-columns: 1fr;
+    }
+
+    .lg .lg__aside {
+        min-height: 36vh;
+        padding-left: clamp(20px, 5vw, 40px);
+        padding-right: clamp(20px, 5vw, 40px);
+        justify-content: center;
+        /* centraliza horizontalmente quando estreito */
+    }
+
+    .lg .lg__panel {
+        min-height: 64vh;
+    }
+}
+
+@media (max-width:420px) {
+    .lg .lg__card {
+        border-radius: 20px;
+    }
+}

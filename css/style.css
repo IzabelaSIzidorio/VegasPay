@@ -1,0 +1,8 @@
+/* GLOBAL */
+@import "./global/global.css";
+
+/*LOGIN*/
+@import "./login/home.css";
+
+/* AGENTE LOGIN */
+@import "./login/agentelg.css";
