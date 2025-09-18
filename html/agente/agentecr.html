@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vegas Pay — Cadastrar</title>
+
+    <link rel="stylesheet" href="../../css/style.css" />
+    <!-- fallback da fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="rg">
+        <!-- Coluna esquerda (gradiente + marca) -->
+        <section class="rg__aside" aria-hidden="true">
+            <div class="rg__brand">
+                <a href="../../index.html"> <img class="rg__logo" src="../../imagens/logos/logoVegasPayt1.png"
+                        alt="Vegas Pay" /></a>
+                <p class="rg__tagline">Gestão e acompanhamento</p>
+            </div>
+        </section>
+
+        <!-- Coluna direita (card) -->
+        <section class="rg__panel">
+            <div class="rg__card" role="region" aria-labelledby="rg-title">
+                <header class="rg__header">
+                    <h1 id="rg-title">Cadastra-se</h1>
+                    <p class="rg__subtitle">Crie uma conta com e-mail corporativo</p>
+                </header>
+
+                <form class="rg__form" action="#" method="post" novalidate>
+                    <!-- Email -->
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="Digite seu email" required>
+                    </div>
+
+                    <!-- Senha -->
+                    <div class="field">
+                        <div class="field__label-row">
+                            <label for="senha">Senha</label>
+                        </div>
+                        <div class="field__control">
+                            <input id="senha" name="senha" type="password" placeholder="Digite sua senha" minlength="8"
+                                required>
+                            <button class="field__toggle" type="button" aria-label="Mostrar/ocultar senha">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path
+                                        d="M12 5c5.5 0 9.5 4.5 10.5 6-.9 1.5-5 6-10.5 6S2.5 12.5 1.5 11C2.5 9.5 6.5 5 12 5zm0 2C8 7 4.9 9.8 3.6 11 4.9 12.2 8 15 12 15s8.1-2.8 9.4-4C20.1 9.8 16 7 12 7zm0 2.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="field__hint">Use pelo menos 8 caracteres. A senha deve conter letras, números e
+                            símbolos.</p>
+                    </div>
+
+                    <!-- Confirmar Senha -->
+                    <div class="field">
+                        <label for="confirm">Repita a senha</label>
+                        <div class="field__control">
+                            <input id="confirm" name="confirm" type="password" placeholder="Digite sua senha"
+                                minlength="8" required>
+                            <button class="field__toggle" type="button" aria-label="Mostrar/ocultar senha">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path
+                                        d="M12 5c5.5 0 9.5 4.5 10.5 6-.9 1.5-5 6-10.5 6S2.5 12.5 1.5 11C2.5 9.5 6.5 5 12 5zm0 2C8 7 4.9 9.8 3.6 11 4.9 12.2 8 15 12 15s8.1-2.8 9.4-4C20.1 9.8 16 7 12 7zm0 2.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Termos -->
+                    <label class="check">
+                        <input type="checkbox" required>
+                        <span> Aceito os <a href="#" target="_blank" rel="noopener">Termos de uso</a></span>
+                    </label>
+
+                    <!-- CTA -->
+                    <a class="btn btn--primary" href="./agentecr2.html">Cadastrar</a>
+                </form>
+
+                <p class="rg__login">Já possui uma conta? <a href="./agentelg.html">Fazer login</a></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- JS: toggles de senha -->
+    <script>
+        (function () {
+            document.querySelectorAll('.rg .field__toggle').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const input = this.previousElementSibling; // input ao lado
+                    if (!input) return;
+                    input.type = input.type === 'password' ? 'text' : 'password';
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

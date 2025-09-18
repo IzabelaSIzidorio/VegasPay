@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vegas Pay — Cadastro (2/2)</title>
+
+    <link rel="stylesheet" href="../../css/style.css" />
+    <!-- fallback da fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="rg2">
+        <!-- Coluna esquerda: marca -->
+        <section class="rg2__aside" aria-hidden="true">
+            <div class="rg2__brand">
+                <a href="../../index.html"> <img class="rg2__logo" src="../../imagens/logos/logoVegasPayt1.png"
+                        alt="Vegas Pay" /></a>
+                <p class="rg2__tagline">Gestão e acompanhamento</p>
+            </div>
+        </section>
+
+        <!-- Coluna direita: card -->
+        <section class="rg2__panel">
+            <div class="rg2__card" role="region" aria-labelledby="rg2-title">
+                <header class="rg2__header">
+                    <h1 id="rg2-title">Cadastra-se</h1>
+                    <p class="rg2__subtitle">Complete as informações para continuar</p>
+                </header>
+
+                <form class="rg2__form" action="#" method="post" novalidate>
+                    <!-- Coluna esquerda -->
+                    <div class="field">
+                        <label for="nome">Primeiro nome</label>
+                        <input id="nome" name="nome" type="text" placeholder="Digite seu primeiro nome" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="sobrenome">Sobrenome</label>
+                        <input id="sobrenome" name="sobrenome" type="text" placeholder="Digite seu sobrenome" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="cpf">CPF</label>
+                        <input id="cpf" name="cpf" type="text" inputmode="numeric" placeholder="Digite seu CPF"
+                            required>
+                    </div>
+
+                    <!-- Coluna direita -->
+                    <div class="field">
+                        <label for="nascimento">Data de Nascimento</label>
+                        <!-- usar type="text" para manter placeholder DD / MM / AA sem máscara -->
+                        <input id="nascimento" name="nascimento" type="text" placeholder="DD / MM / AA" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="telefone">Telefone</label>
+                        <input id="telefone" name="telefone" type="tel" placeholder="Digite seu telefone" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="cargo">Cargo da Empresa</label>
+                        <div class="select">
+                            <select id="cargo" name="cargo" required>
+                                <option value="" selected disabled>Selecione seu cargo</option>
+                                <option>Analista</option>
+                                <option>Coordenador</option>
+                                <option>Gerente</option>
+                                <option>Diretor</option>
+                                <option>Outro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Ações -->
+                    <div class="actions">
+                        <a class="btn btn--primary" href="#">Cadastrar</a>
+                        <p class="rg2__login">Já possui uma conta? <a href="./agentelg.html">Fazer login</a></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

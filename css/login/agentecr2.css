@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Cadastro – Etapa 2  (.rg2 namespace)
+   ========================================================================== */
+
+/* Fallbacks (se global.css não carregar) */
+:root {
+    --blue-100: #4169E1;
+    /* links */
+    --blue-200: #2F74F5;
+    /* CTA */
+    --neutral-0: #FFFFFF;
+    --neutral-25: #FAFAFA;
+    --neutral-50: #F5F5F5;
+    --neutral-100: #EFEFEF;
+    --neutral-800: #1F1F1F;
+    --shadow-lg: 0 22px 40px rgba(0, 0, 0, .14), 0 6px 14px rgba(0, 0, 0, .08);
+}
+
+/* ATIVA SCROLL QUANDO PRECISAR */
+html,
+body {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--neutral-50);
+    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--neutral-800);
+}
+
+/* ====== LAYOUT =========================================================== */
+.rg2 {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: visible;
+    /* permite crescer */
+}
+
+/* Gradiente azul cobrindo as duas colunas */
+.rg2::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(1200px 520px at 18% -8%, rgba(65, 105, 225, .90), rgba(65, 105, 225, .45) 42%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(180deg, #fff 0%, #f2f4f8 100%);
+    z-index: 0;
+}
+
+/* Coluna esquerda (marca) */
+.rg2 .rg2__aside {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: center;
+    justify-content: start;
+    padding-left: clamp(24px, 6vw, 80px);
+    padding-right: clamp(16px, 4vw, 40px);
+}
+
+.rg2 .rg2__brand {
+    display: grid;
+    gap: 12px;
+}
+
+.rg2 .rg2__logo {
+    width: clamp(82px, 9vw, 110px);
+    height: auto;
+    display: block;
+}
+
+.rg2 .rg2__tagline {
+    color: #8C8C8C;
+    font-weight: 500;
+    letter-spacing: .2px;
+    font-size: clamp(.9rem, 1.2vw, 1.05rem);
+}
+
+/* Coluna direita (card) */
+.rg2 .rg2__panel {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 4vw, 48px);
+}
+
+.rg2 .rg2__card {
+    width: clamp(960px, 66vw, 1200px);
+    background: var(--neutral-0);
+    border-radius: 28px;
+    padding: clamp(28px, 4vw, 50px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ====== TIPOGRAFIA FLUIDA =============================================== */
+.rg2 .rg2__header h1 {
+    margin: 0 0 8px 0;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.rg2 .rg2__subtitle {
+    margin: 0 0 22px 0;
+    color: #8C8C8C;
+    font-size: clamp(.9rem, 1.4vw, 1rem);
+}
+
+/* ====== FORM 2 COLUNAS =================================================== */
+.rg2 .rg2__form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(340px, 1fr));
+    column-gap: 28px;
+    row-gap: 18px;
+}
+
+/* Campos */
+.rg2 .field {
+    display: grid;
+    gap: 8px;
+}
+
+.rg2 .field label {
+    font-weight: 600;
+    font-size: clamp(.85rem, 1.2vw, .95rem);
+}
+
+/* Inputs e Select com estilo unificado */
+.rg2 .field input,
+.rg2 .field select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--neutral-100);
+    border-radius: 10px;
+    background: var(--neutral-25);
+    color: var(--neutral-800);
+    font: inherit;
+    font-size: clamp(.9rem, 1.2vw, 1rem);
+    outline: none;
+    transition: box-shadow .2s, border-color .2s, background .2s;
+}
+
+.rg2 .field input::placeholder {
+    color: #b7b7b7;
+}
+
+.rg2 .field input:focus,
+.rg2 .field select:focus {
+    border-color: rgba(65, 105, 225, .35);
+    box-shadow: 0 0 0 4px rgba(65, 105, 225, .15);
+    background: #fff;
+}
+
+/* Select com setinha elegante */
+.rg2 .select {
+    position: relative;
+}
+
+.rg2 .select select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 38px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, #9aa0a6 50%),
+        linear-gradient(135deg, #9aa0a6 50%, transparent 50%),
+        linear-gradient(to right, transparent, transparent);
+    background-position:
+        calc(100% - 22px) 20px,
+        calc(100% - 14px) 20px,
+        100% 0;
+    background-size: 8px 8px, 8px 8px, 2.5em 100%;
+    background-repeat: no-repeat;
+}
+
+/* Dicas/ajuda (se usar) */
+.rg2 .field__hint {
+    margin-top: 6px;
+    color: #9aa0a6;
+    font-size: clamp(.8rem, 1vw, .9rem);
+}
+
+/* Ações (botão + link) */
+.rg2 .actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.rg2 .btn {
+    height: 52px;
+    min-width: 240px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    font-size: clamp(.9rem, 1.3vw, 1rem);
+    transition: transform .1s, filter .2s, box-shadow .2s;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 8px 20px rgba(47, 116, 245, .22);
+}
+
+.rg2 .btn--primary {
+    background: var(--blue-200);
+}
+
+.rg2 .btn--primary:hover {
+    filter: brightness(1.03);
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+.rg2 .btn--primary:active {
+    transform: translateY(0);
+}
+
+.rg2 .rg2__login {
+    margin: 0;
+    color: #8C8C8C;
+    font-size: clamp(.85rem, 1.2vw, .95rem);
+}
+
+.rg2 .rg2__login a {
+    color: var(--blue-100);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rg2 .rg2__login a:hover {
+    text-decoration: underline;
+}
+
+/* ====== RESPONSIVIDADE =================================================== */
+@media (max-width:1280px) {
+    .rg2 .rg2__card {
+        width: min(1040px, 94%);
+    }
+
+    .rg2 .rg2__form {
+        grid-template-columns: repeat(2, minmax(320px, 1fr));
+    }
+}
+
+@media (max-width:980px) {
+    .rg2 {
+        grid-template-columns: 1fr;
+    }
+
+    .rg2 .rg2__aside {
+        min-height: 36vh;
+        padding-left: clamp(20px, 5vw, 40px);
+        padding-right: clamp(20px, 5vw, 40px);
+        justify-content: center;
+    }
+
+    .rg2 .rg2__panel {
+        min-height: 64vh;
+    }
+
+    .rg2 .rg2__form {
+        grid-template-columns: 1fr;
+    }
+
+    .rg2 .actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width:520px) {
+    .rg2 .rg2__card {
+        border-radius: 20px;
+    }
+
+    .rg2 .btn {
+        width: 100%;
+        min-width: 0;
+    }
+}
