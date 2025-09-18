@@ -4,5 +4,6 @@
 /*LOGIN*/
 @import "./login/home.css";
 
-/* AGENTE LOGIN */
+/* AGENTE LOGIN - RECUPERAR A SENHA */
 @import "./login/agentelg.css";
+@import "./login/agentesq.css";

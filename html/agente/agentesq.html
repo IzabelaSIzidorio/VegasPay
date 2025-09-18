@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VegasPay — Recuperar senha</title>
+
+    <!-- agregador -->
+    <link rel="stylesheet" href="../../css/style.css" />
+    <!-- fallback da fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="rs">
+        <!-- Coluna esquerda (gradiente + marca) -->
+        <section class="rs__aside" aria-hidden="true">
+            <div class="rs__brand">
+                <a href="../../index.html"> <img class="rs__logo" src="../../imagens/logos/logoVegasPayt1.png"
+                        alt="Vegas Pay" /></a>
+                <p class="rs__tagline">Gestão e acompanhamento</p>
+            </div>
+        </section>
+
+        <!-- Coluna direita (card) -->
+        <section class="rs__panel">
+            <div class="rs__card" role="region" aria-labelledby="rs-title">
+                <header class="rs__header">
+                    <h1 id="rs-title">Esqueceu a senha?</h1>
+                    <p class="rs__subtitle">Digite seu e-mail para receber o link de recuperação.</p>
+                </header>
+
+                <form class="rs__form" action="#" method="post" novalidate>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="Digite seu email" required>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn--primary">Enviar</button>
+                        <a href="./agentelg.html" class="btn btn--outline" role="button">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

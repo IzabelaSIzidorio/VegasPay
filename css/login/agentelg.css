@@ -251,6 +251,7 @@ body {
 
 /* ====== RESPONSIVIDADE =================================================== */
 @media (max-width:980px) {
+
     .lg {
         grid-template-columns: 1fr;
     }
