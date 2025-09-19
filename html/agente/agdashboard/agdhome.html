@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VegasPay — Dashboard</title>
+    <link rel="shortcut icon" href="../../../imagens/logos/fiveIcon.png" type="image/x-icon">
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos desta página -->
+    <link rel="stylesheet" href="../../../css/agente/agdhome.css" />
+</head>
+
+<body>
+    <div class="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__head">
+                <button class="btn-icon" id="btnCollapse" aria-label="Recolher menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" class="icon">
+                        <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+                    </svg>
+                </button>
+                <span class="sidebar__title">Categorias</span>
+            </div>
+
+            <nav class="menu">
+                <a class="menu__item menu__item--active" href="../agdashboard/agdhome.html">
+                    <span class="menu__icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                        </svg>
+                    </span>
+                    <span class="menu__label">Página inicial</span>
+                </a>
+                <a class="menu__item" href="../agupload/agupload.html">
+                    <span class="menu__icon"><svg viewBox="0 0 24 24">
+                            <path d="M5 20h14v-2H5v2zm7-18L5.33 9h3.67v4h6V9h3.67L12 2z" />
+                        </svg></span>
+                    <span class="menu__label">Upload</span>
+                </a>
+                <a class="menu__item" href="../agvendas/agvendas.html">
+                    <span class="menu__icon"><svg viewBox="0 0 24 24">
+                            <path d="M3 17h2v-7H3v7zm4 0h2V7H7v10zm4 0h2v-4h-2v4zm4 0h2V4h-2v13zm4 2H3v2h18v-2z" />
+                        </svg></span>
+                    <span class="menu__label">Vendas e MDR</span>
+                </a>
+                <a class="menu__item" href="../agnovos/agnovos.html">
+                    <span class="menu__icon"><svg viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14l4-4h12c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+                        </svg></span>
+                    <span class="menu__label">Novos comércios</span>
+                </a>
+                <a class="menu__item" href="../agvendedores/agvendedores.html">
+                    <span class="menu__icon"><svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.9V22h19.2v-2.7c0-3.3-6.4-4.9-9.6-4.9z" />
+                        </svg></span>
+                    <span class="menu__label">Vendedores</span>
+                </a>
+                <a class="menu__item" href="../agbandeiras/agbandeiras.html">
+                    <span class="menu__icon"><svg viewBox="0 0 24 24">
+                            <path d="M4 4h2v16H4zM6 4h14l-4 4 4 4H6z" />
+                        </svg></span>
+                    <span class="menu__label">Bandeiras</span>
+                </a>
+                <a class="menu__item" href="../agmapa/agmapa.html">
+                    <span class="menu__icon"><svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z" />
+                        </svg></span>
+                    <span class="menu__label">Mapas</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar__brand">
+                    <a href="../../../index.html">
+                        <img src="../../../imagens/logos/logoVegasPayt1.png" alt="VegasPay" class="brand__logo">
+                    </a>
+                </div>
+
+                <form class="search" role="search" aria-label="Pesquisar no sistema">
+                    <svg class="search__icon" viewBox="0 0 24 24">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    <input class="search__input" type="search"
+                        placeholder="Pesquisar (páginas, vendedores, comércios…)" />
+                </form>
+
+                <div class="topbar__actions">
+                    <!-- Notificações -->
+                    <div class="dropdown" id="notif">
+                        <button class="btn-icon" aria-label="Notificações" data-toggle="dropdown">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6V11a6 6 0 10-12 0v5l-2 2v1h16v-1l-2-2z" />
+                            </svg>
+                            <span class="dot" id="notifDot"></span>
+                        </button>
+                        <div class="dropdown__menu">
+                            <div class="dropdown__title">Notificações</div>
+                            <ul class="notif__list">
+                                <li><strong>Nova empresa</strong> cadastrada por Amanda • há 5m</li>
+                                <li><strong>Upload</strong> Fechamento.xlsx processado • há 12m</li>
+                                <li><strong>Meta</strong> Mateus atingiu 70% • hoje</li>
+                            </ul>
+                            <a class="dropdown__link" href="../agnotificacoes/agnotificacoes.html">Ver todas</a>
+                        </div>
+                    </div>
+
+                    <!-- Perfil -->
+                    <div class="dropdown">
+                        <button class="btn-icon" aria-label="Perfil" data-toggle="dropdown">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.9V22h19.2v-2.7c0-3.3-6.4-4.9-9.6-4.9z" />
+                            </svg>
+                        </button>
+                        <div class="dropdown__menu dropdown__menu--right">
+                            <div class="profile">
+                                <div class="profile__name">Seu Nome</div>
+                                <div class="profile__line">Telefone: <span>(00) 00000-0000</span></div>
+                                <div class="profile__line">E-mail: <span>email@empresa.com</span></div>
+                            </div>
+                            <div class="dropdown__sep"></div>
+                            <a class="dropdown__link" href="../agperfil/agperfil.html">Ver perfil</a>
+                            <a class="dropdown__link" href="../agsair/logout.html">Sair</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTEÚDO -->
+            <section class="section">
+                <h2 class="section__title">Onde estamos performando</h2>
+                <div class="grid grid--map">
+                    <article class="card">
+                        <h3 class="card__title">Quem está próximo de mim:</h3>
+                        <ul class="nearby">
+                            <li class="nearby__item is-1"><span class="rank">1º</span><span class="who"><img
+                                        src="../../../imagens/agdashboard/perfil/amandaR.png" alt="">Amanda
+                                    R.</span><span class="dist">320m</span></li>
+                            <li class="nearby__item is-2"><span class="rank">2º</span><span class="who"><img
+                                        src="../../../imagens/agdashboard/perfil/RafaelS.png" alt="">Rafael
+                                    S.</span><span class="dist">1,2km</span></li>
+                            <li class="nearby__item is-3"><span class="rank">3º</span><span class="who"><img
+                                        src="../../../imagens/agdashboard/perfil/MateusT.png" alt="">Mateus
+                                    T.</span><span class="dist">3km</span></li>
+                            <li class="nearby__item is-4"><span class="rank">4º</span><span class="who"><img
+                                        src="../../../imagens/agdashboard/perfil/AnaJulia.png" alt="">Ana
+                                    Julia.</span><span class="dist">4,5km</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="card card--map">
+                        <div class="map__toolbar">
+                            <span class="legend">
+                                <label><input type="checkbox" class="pinFilter" data-pin="vendedores" checked><span
+                                        class="dot dot--blue"></span> Vendedores</label>
+                                <label><input type="checkbox" class="pinFilter" data-pin="pre" checked><span
+                                        class="dot dot--orange"></span> Pré cadastradas</label>
+                                <label><input type="checkbox" class="pinFilter" data-pin="ok" checked><span
+                                        class="dot dot--green"></span> Cadastradas</label>
+                            </span>
+                        </div>
+                        <div class="map__area">
+                            <img src="../../../imagens/agdashboard/perfil/react-codelab-thumbnail.png"
+                                alt="Mapa com pontos" />
+                        </div>
+                        <div class="map__footer">
+                            <div class="pill pill--danger"><b id="qtdPre">12</b> — Pré cadastradas</div>
+                            <div class="pill pill--success"><b id="qtdOk">32</b> — Cadastradas</div>
+                            <a class="btn btn--primary-outline" href="../agmapa/agmapa.html">
+                                Ver mais informações
+                                <svg viewBox="0 0 24 24" class="ml-8">
+                                    <path d="M12 4l1.41 1.41L8.83 10H20v2H8.83l4.58 4.59L12 18l-8-8z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section__title">Visão rápida</h2>
+                <div class="grid grid--quick">
+                    <a class="quick quick--action" href="../agcomercio/agcadastrar.html">
+                        <div class="quick__icon"><svg viewBox="0 0 24 24">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                            </svg></div>
+                        <div class="quick__title">Cadastrar novo comércio</div>
+                    </a>
+                    <a class="quick" href="../agcomercio/agprecadastrados.html">
+                        <div class="quick__icon"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V20h14v-3.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05C16.62 13.84 18 14.93 18 16.5V20h6v-3.5c0-2.33-4.67-3.5-8-3.5z" />
+                            </svg></div>
+                        <div class="quick__title">Comércios pré cadastrados</div>
+                    </a>
+
+                    <!-- Bloco de notas -->
+                    <div class="notes">
+                        <div class="notes__title">Notas:</div>
+                        <form class="notes__form" id="notesForm">
+                            <input id="noteInput" class="notes__input" type="text"
+                                placeholder="Adicionar nova tarefa..." autocomplete="off">
+                            <button class="notes__add" type="submit" aria-label="Adicionar tarefa">+</button>
+                        </form>
+                        <ul class="notes__list" id="notesList"></ul>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Sidebar collapse + centralizar main e encostar no lado
+        const appEl = document.querySelector('.app');
+        const sidebar = document.getElementById('sidebar');
+        const mainEl = document.querySelector('.main');
+
+        document.getElementById('btnCollapse').addEventListener('click', () => {
+            sidebar.classList.toggle('is-collapsed');
+            appEl.classList.toggle('app--collapsed');     // << controla o grid (84px 1fr)
+            if (sidebar.classList.contains('is-collapsed')) {
+                mainEl.classList.add('is-centered');        // << centraliza conteúdo
+            } else {
+                mainEl.classList.remove('is-centered');
+            }
+        });
+
+        // Dropdowns
+        document.querySelectorAll('[data-toggle="dropdown"]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const dd = btn.parentElement.querySelector('.dropdown__menu');
+                document.querySelectorAll('.dropdown__menu').forEach(m => m !== dd && m.classList.remove('is-open'));
+                dd.classList.toggle('is-open');
+            });
+        });
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown__menu').forEach(m => m.classList.remove('is-open'));
+        });
+
+        // Filtros de pinos (integração futura)
+        document.querySelectorAll('.pinFilter').forEach(cb => {
+            cb.addEventListener('change', () => { /* conectar com mapa */ });
+        });
+
+        // ===== Notas com localStorage =====
+        const notesKey = 'vp_notes';
+        const notesForm = document.getElementById('notesForm');
+        const noteInput = document.getElementById('noteInput');
+        const notesList = document.getElementById('notesList');
+
+        function loadNotes() {
+            const data = JSON.parse(localStorage.getItem(notesKey) || '[]');
+            notesList.innerHTML = '';
+            data.forEach((n, idx) => {
+                const li = document.createElement('li');
+                li.className = 'note-item';
+                li.innerHTML = `
+        <label class="note-item__left">
+          <input type="checkbox" ${n.done ? 'checked' : ''} aria-label="Concluir tarefa">
+          <span class="note-item__text ${n.done ? 'is-done' : ''}">${escapeHtml(n.text)}</span>
+        </label>
+        <button class="note-item__del" aria-label="Excluir tarefa">Remover</button>
+      `;
+                // concluir
+                li.querySelector('input').addEventListener('change', (e) => {
+                    data[idx].done = e.target.checked;
+                    saveNotes(data);
+                    loadNotes();
+                });
+                // remover
+                li.querySelector('.note-item__del').addEventListener('click', () => {
+                    data.splice(idx, 1);
+                    saveNotes(data);
+                    loadNotes();
+                });
+                notesList.appendChild(li);
+            });
+        }
+        function saveNotes(arr) { localStorage.setItem(notesKey, JSON.stringify(arr)); }
+        function addNote(text) {
+            const t = text.trim(); if (!t) return;
+            const data = JSON.parse(localStorage.getItem(notesKey) || '[]');
+            data.push({ text: t, done: false });
+            saveNotes(data); loadNotes();
+        }
+        function escapeHtml(s) { return s.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+
+        notesForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            addNote(noteInput.value);
+            noteInput.value = ''; noteInput.focus();
+        });
+
+        loadNotes();
+    </script>
+
+</body>
+
+</html>

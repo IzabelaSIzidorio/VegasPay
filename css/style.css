@@ -9,3 +9,8 @@
 @import "./login/agentesq.css";
 @import "./login/agentecr.css";
 @import "./login/agentecr2.css";
+
+/* AGENTE DASHBOARD */
+
+/* HOME */
+@import "./agente/agdhome.css";
